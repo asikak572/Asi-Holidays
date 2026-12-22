@@ -1,0 +1,129 @@
+/* ==========================================================================
+   Landing page restyle (v16). Presentation only: no routes, forms, API calls or
+   components were changed. Loaded last (see main.jsx) so it wins over inner.css / theme.css.
+   Scope: the floating header over the hero, and the .hero-x section on the home page.
+   ========================================================================== */
+
+/* ---------- Header floating over the hero: no bar, just logo + menu on the photo ---------- */
+.header.header.header.on-home.over-hero {
+  background: linear-gradient(rgba(3, 18, 50, .62), rgba(3, 18, 50, 0)) !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+:root:not([data-theme="dark"]) .header.header.header.on-home.over-hero {
+  background: linear-gradient(rgba(6, 60, 110, .45), rgba(6, 60, 110, 0)) !important;
+}
+.header.header.on-home.over-hero .header-row { padding: .9rem 2.8%; }
+.header.header.on-home.over-hero .brand img { height: 62px; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .35)); }
+.header.header.on-home.over-hero .brand .logo-dark { display: none !important; }
+.header.header.on-home.over-hero .brand .logo-light { display: block !important; }
+
+.header.header.on-home.over-hero .nav { gap: 1.7rem; font-size: .92rem; }
+.header.header.on-home.over-hero .nav > a,
+.header.header.on-home.over-hero .nav > * > summary,
+.header.header.on-home.over-hero .nav > * > button,
+.header.header.on-home.over-hero .nav > * > a {
+  color: #fff !important; font-weight: 600; text-shadow: 0 1px 8px rgba(0, 0, 0, .3) !important; position: relative;
+}
+.header.header.on-home.over-hero .nav > a.active { text-decoration: none; }
+.header.header.on-home.over-hero .nav > a.active::after {
+  content: ""; position: absolute; left: 0; bottom: -9px; width: 36px; height: 3px; border-radius: 2px; background: #2fd1c0;
+}
+:root:not([data-theme="dark"]) .header.header.on-home.over-hero .nav > a.active::after { background: #fff; }
+
+/* Light/Dark toggle and WhatsApp as pills */
+.header.header.on-home.over-hero .header-actions { gap: .7rem; }
+.header.header.on-home.over-hero .header-actions > * {
+  color: #fff !important; border: 1px solid rgba(255, 255, 255, .55) !important;
+  background: rgba(255, 255, 255, .1) !important; border-radius: 999px; font-weight: 700; font-size: .82rem; padding: .55rem 1.1rem; backdrop-filter: blur(6px);
+}
+.header.header.on-home.over-hero .header-actions .header-wa {
+  border-color: transparent !important; box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
+  background: #1fbfa8 !important; color: #fff !important;                       /* dark mode */
+}
+:root:not([data-theme="dark"]) .header.header.on-home.over-hero .header-actions > * { background: rgba(255, 255, 255, .2) !important; }
+:root:not([data-theme="dark"]) .header.header.on-home.over-hero .header-actions .header-wa { background: #0b2a58 !important; }
+
+/* ---------- Hero ---------- */
+.hero-x { padding-top: 120px; padding-bottom: 36px; }
+.hero-x::after {
+  background:
+    linear-gradient(90deg, rgba(5, 25, 70, .92) 0%, rgba(8, 38, 95, .68) 30%, rgba(10, 45, 100, .12) 54%, rgba(0, 0, 0, 0) 66%),
+    linear-gradient(180deg, rgba(4, 18, 55, .55) 0%, rgba(0, 0, 0, 0) 20%),
+    linear-gradient(rgba(0, 0, 0, 0) 72%, rgba(4, 18, 55, .7));
+}
+:root:not([data-theme="dark"]) .hero-x::after {
+  background:
+    linear-gradient(90deg, rgba(10, 70, 130, .78) 0%, rgba(20, 100, 160, .48) 30%, rgba(30, 120, 180, .08) 54%, rgba(0, 0, 0, 0) 66%),
+    linear-gradient(180deg, rgba(10, 70, 130, .4) 0%, rgba(0, 0, 0, 0) 18%),
+    linear-gradient(rgba(var(--bg-rgb), 0) 72%, rgba(var(--bg-rgb), .85));
+}
+
+.hero-x .hc { --acc: #2fd1c0; max-width: 560px; }
+:root:not([data-theme="dark"]) .hero-x .hc { --acc: #aef5ec; }
+.hc .hc-hi { font-size: 1.4rem; font-weight: 300; margin-bottom: 1.3rem; }
+.hc .hc-hi b { font-weight: 700; }
+.hero-x .hc h1 { font-size: clamp(2.4rem, 4.4vw, 4.4rem); font-weight: 800; line-height: 1.04; letter-spacing: -.01em; font-stretch: 100%; }
+.hc .hc-sub { font-size: 1.45rem; font-weight: 300; line-height: 1.35; margin: 1.1rem 0 0; max-width: 26ch; }
+.hc ul { margin: 1.5rem 0 1.7rem; gap: 0; }
+.hc li { padding: 0 18px; line-height: 1.25; }
+.hc li:first-child { padding-left: 0; }
+.hc li + li { border-left: 1px solid rgba(255, 255, 255, .4); padding-left: 18px; }
+
+.hc-btns { gap: 14px; }
+.hero-x .hc .round { padding: .8rem 1.9rem; font-weight: 700; font-size: 1.02rem; background: rgba(255, 255, 255, .06); border: 1.5px solid rgba(255, 255, 255, .85); }
+.hero-x .hc .round:hover { background: rgba(255, 255, 255, .22); }
+.hero-x .hc .hc-main { background: linear-gradient(90deg, #15b3a0, #0e9489) !important; border-color: transparent !important; box-shadow: 0 8px 20px rgba(0, 0, 0, .28); }
+
+/* Taj Mahal (India slide) is a tall photo: frame the dome and minarets */
+.hero-bg[src$="/india.jpg"] { object-position: center 40%; }
+
+/* ---------- Destination cards (right) ---------- */
+.hero-side { align-self: end; justify-self: end; width: min(100%, 880px); }
+.thumbs { gap: 16px; }
+.thumbs button { position: relative; display: block; border-radius: 14px; overflow: hidden; transition: transform .25s; }
+.thumbs button:hover { transform: translateY(-4px); }
+.thumbs img { height: 160px; object-position: center 40%; border-radius: 14px; border: 1.5px solid rgba(255, 255, 255, .88); }
+.thumbs .lab {
+  position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; gap: 6px; padding: 26px 14px 11px; text-align: left;
+  font-size: .95rem; font-weight: 700; color: #fff; border-radius: 0 0 14px 14px; background: linear-gradient(rgba(0, 15, 40, 0), rgba(0, 15, 40, .85));
+}
+.thumbs .lab svg { flex: none; margin-bottom: 2px; }
+.controls { margin-top: 18px; gap: 12px; }
+.controls button { width: 38px; height: 38px; font-size: 1rem; background: rgba(255, 255, 255, .1); border: 1.5px solid rgba(255, 255, 255, .8); }
+.controls .bar { background: rgba(255, 255, 255, .4); height: 4px; border-radius: 2px; }
+.controls .bar i { background: #2fd1c0; border-radius: 2px; }
+:root:not([data-theme="dark"]) .controls .bar i { background: #fff; }
+.controls b { font-size: 2rem; font-weight: 700; margin-left: 10px; white-space: nowrap; }
+.controls b small { font-size: 1rem; font-weight: 500; opacity: .8; }
+
+/* ---------- Quote bar ---------- */
+.hero-x .pill.quote {
+  width: min(820px, 92%); margin-top: 8px; padding: 6px 8px 6px 34px; gap: 0; border-radius: 999px;
+  grid-template-columns: 1fr 1fr 1fr auto; background: rgba(8, 30, 70, .55); border: 1px solid rgba(255, 255, 255, .35); backdrop-filter: blur(10px); color: #fff;
+}
+.hero-x .pill.quote label { font-size: .62rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; gap: 3px; }
+.hero-x .pill.quote input { font-size: .8rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.hero-x .pill.quote .btn { min-width: 140px; height: 44px; font-weight: 700; font-size: .95rem; }
+:root:not([data-theme="dark"]) .hero-x .pill.quote { background: rgba(255, 255, 255, .6); color: #0b2a58; border-color: rgba(255, 255, 255, .8); }
+:root:not([data-theme="dark"]) .hero-x .pill.quote input { color: #0b2a58; }
+:root:not([data-theme="dark"]) .hero-x .pill.quote input::placeholder { color: rgba(11, 42, 88, .55); }
+
+/* ---------- Phones / tablets ---------- */
+@media (max-width: 900px) {
+  .hero-x { padding-top: 100px; }
+  .hero-side { justify-self: stretch; width: 100%; }
+  .thumbs { gap: 8px; }
+  .thumbs img { height: 100px; }
+  .thumbs .lab { font-size: .7rem; padding: 18px 8px 7px; gap: 3px; }
+  .hc ul { flex-wrap: wrap; row-gap: .8rem; }
+  .hero-x .pill.quote { grid-template-columns: 1fr 1fr; padding: .8rem 1rem; border-radius: 20px; row-gap: .6rem; }
+  .hero-x .pill.quote .btn { grid-column: 1 / -1; }
+}
+
+/* ---------- Dark mode accents: yellow, same as the "Get a quote" button ---------- */
+:root[data-theme="dark"] .hero-x .hc { --acc: var(--btn-alt-bg); }
+:root[data-theme="dark"] .hero-x .hc .hc-hi::after { background: var(--btn-alt-bg); }
+:root[data-theme="dark"] .hero-x .hc h1 span { color: var(--btn-alt-bg); }
+:root[data-theme="dark"] .hero-x .hc li svg { color: var(--btn-alt-bg); }
+:root[data-theme="dark"] .header.header.on-home.over-hero .header-actions .header-wa { background: var(--btn-alt-bg) !important; color: var(--btn-alt-fg) !important; }
